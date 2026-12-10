@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | eFishery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo+Black&display=swap" rel="stylesheet">
+
+  <!--
+  ====================================================================
+  CARA MENGGANTI GAMBAR
+  --------------------------------------------------------------------
+  1. Buat folder bernama "images" di sebelah file index.html ini.
+  2. Masukkan gambarmu ke folder tersebut.
+  3. Cari tulisan "GANTI GAMBAR" di bawah, lalu ganti isi src="..."
+     dengan nama file gambarmu, contoh: src="images/hero-tong.png"
+  ====================================================================
+  -->
+
+  <style>
+    :root {
+      --hijau: #1fb58f;
+      --hijau-tua: #0f7a63;
+      --hijau-muda: #d9f5ec;
+      --hijau-pucat: #eafaf5;
+      --hitam: #151515;
+      --abu: #f4f3f0;
+      --teks: #2b2b2b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--teks);
+      background: #fff;
+      line-height: 1.5;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--hitam);
+      display: flex; justify-content: center; align-items: center;
+      padding: 18px 16px;
+    }
+    .navbar ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; }
+    .navbar li { padding: 0 28px; border-left: 1px solid rgba(255,255,255,.6); }
+    .navbar li:first-child { border-left: none; }
+    .navbar a {
+      color: #fff; font-size: 1.05rem; font-weight: 500;
+      padding-bottom: 4px; border-bottom: 3px solid transparent;
+    }
+    .navbar a.aktif, .navbar a:hover { border-bottom-color: #4fd6b6; font-weight: 700; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 70% at 8% 0%, rgba(120,230,205,.65) 0%, rgba(120,230,205,0) 70%),
+        linear-gradient(165deg, #5cd6bc 0%, #34c3a2 38%, #1fb08d 70%, #14a283 100%);
+      padding: 56px 5% 100px;
+    }
+    .hero-grid {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .pill {
+      display: inline-block; background: var(--hijau-muda); color: var(--hijau-tua);
+      font-weight: 800; font-size: 1.15rem; padding: 12px 26px; border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .hero h1 { color: #fff; font-size: clamp(2.2rem, 4.2vw, 3.6rem); line-height: 1.12; font-weight: 800; margin-bottom: 22px; }
+    .hero p { color: #fff; font-size: 1.1rem; max-width: 640px; margin-bottom: 34px; }
+    .btn-putih {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #fff; color: var(--hijau-tua); font-weight: 800; font-size: 1.3rem;
+      padding: 18px 42px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,.12);
+      transition: transform .2s;
+    }
+    .btn-putih:hover { transform: translateY(-3px); }
+    .hint { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--hitam); font-size: .95rem; }
+
+    .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+    .logo-teks { position: absolute; left: -6%; top: 28%; color: #fff; font-weight: 800; font-size: clamp(3.5rem, 7vw, 6.5rem); letter-spacing: -3px; z-index: 1; }
+    .hero-visual .gambar-produk { position: relative; z-index: 2; margin-left: 38%; width: 62%; }
+
+    .gelombang { position: absolute; left: 0; bottom: -2px; width: 100%; line-height: 0; z-index: 1; }
+    .gelombang svg { width: 100%; height: 170px; display: block; }
+    @media (max-width: 1000px) { .gelombang svg { height: 100px; } .hero { padding-bottom: 70px; } }
+
+    /* ---------- PLACEHOLDER GAMBAR ---------- */
+    .ph {
+      width: 100%; background: #dfe7e4; border: 2px dashed #9bb3ab; border-radius: 16px;
+      object-fit: cover;
+    }
+
+    /* ---------- FITUR ---------- */
+    .fitur {
+      max-width: 1400px; margin: 0 auto; padding: 40px 5% 60px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    }
+    .fitur-item { display: flex; align-items: center; gap: 20px; padding: 0 28px; border-left: 1px solid #cfe6de; }
+    .fitur-item:first-child { border-left: none; padding-left: 0; }
+    .ikon {
+      flex: 0 0 auto; width: 84px; height: 84px; border-radius: 22px;
+      background: var(--hijau-muda); display: grid; place-items: center;
+    }
+    .ikon svg { width: 46px; height: 46px; stroke: var(--hijau-tua); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .fitur-item h3 { font-size: 1.35rem; font-weight: 800; color: var(--hitam); }
+    .fitur-item p { font-size: 1rem; }
+
+    /* ---------- SECTION UMUM ---------- */
+    .section { padding: 60px 5%; }
+    .judul-besar {
+      font-family: 'Archivo Black', sans-serif; text-transform: uppercase;
+      font-size: clamp(2.4rem, 5.6vw, 4.8rem); line-height: 1.02; letter-spacing: -1px; color: var(--hitam);
+    }
+
+    /* ---------- FEATURE (DIA MENIPU) ---------- */
+    .highlight {
+      max-width: 1500px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--abu); min-height: 560px;
+    }
+    .highlight .foto { background: #dfe7e4; }
+    .highlight .foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; border: none; }
+    .highlight .isi { padding: 60px 5%; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+    .highlight .isi p { font-size: 1.2rem; max-width: 640px; }
+    .btn-hijau {
+      align-self: flex-start; background: var(--hijau); color: var(--hitam);
+      font-weight: 700; font-size: 1.2rem; padding: 14px 22px; border-radius: 4px; transition: background .2s;
+    }
+    .btn-hijau:hover { background: #17a07e; }
+
+    /* ---------- PROPOSAL / PODCAST / INFOGRAFIS ---------- */
+    .konten-grid { max-width: 1200px; margin: 30px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .kartu { background: #fff; border: 1px solid #e3e8e6; border-radius: 18px; padding: 16px; }
+    .kartu h4 { margin: 14px 0 4px; font-size: 1.15rem; color: var(--hitam); }
+    .kartu p { font-size: .95rem; }
+    .section.alt { background: var(--hijau-pucat); }
+    .kartu-link { display: block; transition: transform .2s, box-shadow .2s; }
+    .kartu-link:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+    .kartu-link h4 { color: var(--hijau-tua); }
+    .section-head { max-width: 1200px; margin: 0 auto; }
+    .section-head p { margin-top: 10px; max-width: 640px; }
+
+    /* ---------- ANGGOTA ---------- */
+    .anggota-wrap { padding: 0 20px 20px; max-width: 1900px; margin: 0 auto; }
+    .anggota-judul {
+      background: var(--abu); display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 60px; margin-bottom: 24px; flex-wrap: wrap; gap: 8px;
+    }
+    .anggota-judul span { font-size: 1.3rem; }
+    .anggota-box { background: var(--hitam); padding: 50px; border-radius: 0; }
+    .anggota-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+    .anggota-kartu img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; border: none; background: #333; }
+    .anggota-kartu .info { color: #fff; margin-top: 22px; font-size: 1.55rem; line-height: 1.15; }
+    .anggota-kartu .nama { font-family: 'Archivo Black', sans-serif; font-size: 1.55rem; letter-spacing: -.5px; display: block; }
+    .anggota-kartu .info span { display: block; font-weight: 500; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--hitam); color: #fff; padding: 50px 5% 26px; }
+    .footer-grid { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr .6fr; gap: 0; }
+    .footer-col { padding: 0 40px; border-left: 1px solid #fff; }
+    .footer-col:first-child { border-left: 1px solid #fff; }
+    .footer-col h5 { font-family: 'Archivo Black', sans-serif; font-size: 1.7rem; margin-bottom: 26px; }
+    .footer-col p, .footer-col li { font-size: 1.1rem; list-style: none; line-height: 1.5; }
+    .footer-col li a:hover { text-decoration: underline; }
+    .sosmed { display: flex; gap: 10px; margin-top: 60px; }
+    .sosmed a { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+    .sosmed svg { width: 20px; height: 20px; fill: var(--hitam); }
+    .footer-bawah {
+      max-width: 1500px; margin: 60px auto 0; display: flex; flex-wrap: wrap; gap: 0; font-size: 1.1rem;
+    }
+    .footer-bawah a, .footer-bawah span { padding: 0 28px; border-left: 1px solid #fff; }
+    .footer-bawah > :first-child { padding-left: 0; border-left: none; }
+
+    /* ---------- RESPONSIF ---------- */
+    @media (max-width: 1000px) {
+      .hero-grid, .highlight { grid-template-columns: 1fr; }
+      .logo-teks { position: static; margin-bottom: 10px; }
+      .hero-visual { flex-direction: column; }
+      .hero-visual .gambar-produk { margin-left: 0; width: 80%; }
+      .fitur { grid-template-columns: 1fr; gap: 28px; }
+      .fitur-item { border-left: none; padding: 0; }
+      .anggota-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-col { padding: 0 0 0 24px; }
+      .navbar li { padding: 0 14px; }
+    }
+    @media (max-width: 560px) {
+      .anggota-grid { grid-template-columns: 1fr; }
+      .anggota-box { padding: 24px; }
+      .anggota-judul { padding: 22px 24px; }
+      .footer-bawah a, .footer-bawah span { border-left: none; padding: 6px 18px 6px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="#beranda" class="aktif">Beranda</a></li>
+      <li><a href="#proposal">Proposal</a></li>
+      <li><a href="#podcast">Podcast</a></li>
+      <li><a href="#infografis">Infografis</a></li>
+      <li><a href="#anggota">Anggota</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="beranda">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">ANALISIS ETIKA BISNIS eFishery</span>
+        <h1>Inovasi untuk Perikanan,<br>Etika dalam Berbisnis</h1>
+        <p>
+          Sebagai karya anak bangsa, eFishery membawa inovasi untuk sektor perikanan Indonesia.
+          Tapi, bagaimana bisnis bisa terus berkembang sambil menjaga kejujuran, tanggung jawab,
+          dan kepercayaan? Yuk, cari tahu perjalanan eFishery dan budaya bisnis di baliknya.
+        </p>
+        <a href="#studi-kasus" class="btn-putih">Yuk, Baca Ceritanya <span>&rarr;</span></a>
+        <div class="hint">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+          <span>Menuju halaman studi kasus (<i>case study</i>)</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="logo-teks">eFishery</div>
+        <!-- GANTI GAMBAR: foto/ilustrasi tong pakan eFishery -->
+        <img class="ph gambar-produk" style="aspect-ratio: 4/5; background: transparent;"
+             src="https://placehold.co/600x750?text=Gambar+Produk+eFishery"
+             alt="Gambar produk eFishery">
+      </div>
+    </div>
+
+    <div class="gelombang">
+      <svg viewBox="0 0 1440 170" preserveAspectRatio="none">
+        <!-- pita hijau muda tipis di bawah tepi hijau (sisi kiri) -->
+        <path d="M0,96 C300,138 650,118 950,78 C1150,52 1350,36 1440,28 L1440,170 L0,170 Z" fill="#b4ecdc" opacity=".75"/>
+        <!-- area putih: tepi turun di kiri, naik ke kanan -->
+        <path d="M0,122 C300,152 650,126 950,88 C1150,62 1350,44 1440,34 L1440,170 L0,170 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ===================== FITUR ===================== -->
+  <section class="fitur">
+    <div class="fitur-item">
+      <div class="ikon">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+      </div>
+      <div><h3>Inovasi Bisnis</h3><p>Solusi teknologi untuk sektor perikanan Indonesia.</p></div>
+    </div>
+    <div class="fitur-item">
+      <div class="ikon">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>
+      </div>
+      <div><h3>Etika Bisnis</h3><p>Menjaga kejujuran, tanggung jawab, dan kepercayaan.</p></div>
+    </div>
+    <div class="fitur-item">
+      <div class="ikon">
+        <svg viewBox="0 0 24 24"><path d="M4 20v-5M10 20v-9M16 20v-6M3 11l6-5 4 3 7-6M16 3h4v4"/></svg>
+      </div>
+      <div><h3>Pertumbuhan Berkelanjutan</h3><p>Mengembangkan bisnis dengan prinsip yang etis.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== STUDI KASUS / HIGHLIGHT ===================== -->
+  <section id="studi-kasus">
+    <div class="highlight">
+      <div class="foto">
+        <!-- GANTI GAMBAR: foto pendiri / tokoh studi kasus -->
+        <img src="https://placehold.co/900x700?text=Foto+Studi+Kasus" alt="Foto studi kasus">
+      </div>
+      <div class="isi">
+        <h2 class="judul-besar">Dia menipu,<br>dengan manipulasi angka.</h2>
+        <p>
+          Divonis hukum pada Mei 2026, Majelis Hakim Pengadilan Negeri Bandung menjatuhkan vonis
+          <b>9 tahun penjara</b> serta <b>denda Rp1 miliar</b> kepada pendiri sekaligus mantan CEO eFishery,
+          Gibran Huzaifah, atas tindak pidana penggelapan dalam jabatan dan pencucian uang.
+        </p>
+        <a href="#" class="btn-hijau">Data Lengkap</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROPOSAL ===================== -->
+  <section class="section" id="proposal">
+    <div class="section-head">
+      <h2 class="judul-besar">Proposal</h2>
+      <p>Tulis ringkasan proposal kelompok di sini. Tambahkan tautan ke file PDF atau Google Docs kamu.</p>
+    </div>
+    <div class="konten-grid">
+      <a class="kartu kartu-link" href="https://docs.google.com/document/d/1sA52iswGO86s-n6m61QQLqWKbn6euxpwp1J4BPuhbjw/edit?usp=drivesdk" target="_blank" rel="noopener">
+        <!-- GANTI GAMBAR: cover proposal -->
+        <img class="ph" style="aspect-ratio:4/3" src="https://placehold.co/600x450?text=Cover+Proposal" alt="Cover proposal">
+        <h4>Baca Proposal &rarr;</h4>
+        <p>Klik untuk membuka proposal di Google Docs.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== PODCAST ===================== -->
+  <section class="section alt" id="podcast">
+    <div class="section-head">
+      <h2 class="judul-besar">Podcast</h2>
+      <p>Dengarkan diskusi kelompok kami tentang etika bisnis eFishery.</p>
+    </div>
+    <div class="konten-grid">
+      <a class="kartu kartu-link" href="https://drive.google.com/file/d/1VPhR1n8Ktl0-nFjik62HtI9vMMV4S-PG/view?usp=drivesdk" target="_blank" rel="noopener">
+        <!-- GANTI GAMBAR: thumbnail podcast -->
+        <img class="ph" style="aspect-ratio:16/9" src="https://placehold.co/640x360?text=Thumbnail+Podcast" alt="Thumbnail podcast">
+        <h4>Tonton Podcast &rarr;</h4>
+        <p>Klik untuk membuka video podcast di Google Drive.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== INFOGRAFIS ===================== -->
+  <section class="section" id="infografis">
+    <div class="section-head">
+      <h2 class="judul-besar">Infografis</h2>
+      <p>Ringkasan visual dari kasus dan analisis etika bisnis eFishery.</p>
+    </div>
+    <div class="konten-grid">
+      <a class="kartu kartu-link" href="https://drive.google.com/file/d/1fdBt6_oNgyDY8CHHsEiBiFqN0iOG95ZE/view?usp=drivesdk" target="_blank" rel="noopener">
+        <!-- GANTI GAMBAR: thumbnail infografis -->
+        <img class="ph" style="aspect-ratio:16/9" src="https://placehold.co/640x360?text=Infografis" alt="Infografis">
+        <h4>Lihat Infografis &rarr;</h4>
+        <p>Klik untuk membuka infografis di Google Drive.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== ANGGOTA ===================== -->
+  <section id="anggota">
+    <div class="anggota-wrap">
+      <div class="anggota-judul">
+        <h2 class="judul-besar" style="font-size: clamp(2rem, 4.5vw, 3.8rem);">Kenalan Sama Kita</h2>
+        <span>Mahasiswa Pradita</span>
+      </div>
+      <div class="anggota-box">
+        <div class="anggota-grid">
+
+          <a class="anggota-kartu" href="https://dev-my-portofolio-rourin-haya-az-zahwa.pantheonsite.io/my-portoflio-rourin-haya-az-zahwa/" target="_blank" rel="noopener">
+            <!-- GANTI GAMBAR: foto anggota 1 -->
+            <img src="https://placehold.co/600x600?text=Foto+Anggota+1" alt="Rourin Haya Az Zahwa">
+            <div class="info"><span class="nama">Rourin Haya Az Zahwa</span><span>Ketua Kelompok</span><span>2410111050</span></div>
+          </a>
+
+          <a class="anggota-kartu" href="https://dev-portofolioaxel.pantheonsite.io/elementor-31/" target="_blank" rel="noopener">
+            <!-- GANTI GAMBAR: foto anggota 2 -->
+            <img src="https://placehold.co/600x600?text=Foto+Anggota+2" alt="Axel Zakhwan Al-Ghazali">
+            <div class="info"><span class="nama">Axel Zakhwan Al-Ghazali</span><span>PIC Proposal</span><span>2410111067</span></div>
+          </a>
+
+          <a class="anggota-kartu" href="https://dev-manhattaninberlin.pantheonsite.io/portofolio/" target="_blank" rel="noopener">
+            <!-- GANTI GAMBAR: foto anggota 3 -->
+            <img src="https://placehold.co/600x600?text=Foto+Anggota+3" alt="Berliana Puspita Wijayanti">
+            <div class="info"><span class="nama">Berliana Puspita Wijayanti</span><span>PIC Blog</span><span>2410111054</span></div>
+          </a>
+
+          <a class="anggota-kartu" href="https://dev-farrenfolio.pantheonsite.io/" target="_blank" rel="noopener">
+            <!-- GANTI GAMBAR: foto anggota 4 -->
+            <img src="https://placehold.co/600x600?text=Foto+Anggota+4" alt="Farrenisya Daivara Muflihano">
+            <div class="info"><span class="nama">Farrenisya Daivara Muflihano</span><span>PIC Podcast dan Infografis</span><span>2410111041</span></div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>Visit Us</h5>
+        <p>Pradita University, Scientia Business Park, Jl. Gading Serpong Boulevard No.1 Tower 1, Curug Sangereng, Kecamatan Kelapa Dua, Kabupaten Tangerang, Banten 15810</p>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <p>Email: info@mysite.com<br>Tel: 123-456-7890</p>
+        <div class="sosmed">
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#beranda" style="text-decoration:underline">Beranda</a></li>
+          <li><a href="#proposal">Proposal</a></li>
+          <li><a href="#podcast">Podcast</a></li>
+          <li><a href="#infografis">Infografis</a></li>
+          <li><a href="#anggota">Anggota</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bawah">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Accessibility Statement</a>
+      <span>&copy; 2026 Kelompok eFishery. Pradita University</span>
+    </div>
+  </footer>
+
+</body>
+</html>
