@@ -86,8 +86,7 @@
     .hint { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--hitam); font-size: .95rem; }
 
     .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
-    .logo-teks { position: absolute; left: -6%; top: 28%; color: #fff; font-weight: 800; font-size: clamp(3.5rem, 7vw, 6.5rem); letter-spacing: -3px; z-index: 1; }
-    .hero-visual .gambar-produk { position: relative; z-index: 2; margin-left: 38%; width: 62%; }
+    .hero-visual .gambar-produk { width: 100%; max-width: 760px; height: auto; }
 
     .gelombang { position: absolute; left: 0; bottom: -2px; width: 100%; line-height: 0; z-index: 1; }
     .gelombang svg { width: 100%; height: 170px; display: block; }
@@ -182,9 +181,7 @@
     /* ---------- RESPONSIF ---------- */
     @media (max-width: 1000px) {
       .hero-grid, .highlight { grid-template-columns: 1fr; }
-      .logo-teks { position: static; margin-bottom: 10px; }
       .hero-visual { flex-direction: column; }
-      .hero-visual .gambar-produk { margin-left: 0; width: 80%; }
       .fitur { grid-template-columns: 1fr; gap: 28px; }
       .fitur-item { border-left: none; padding: 0; }
       .anggota-grid { grid-template-columns: repeat(2, 1fr); }
@@ -232,11 +229,7 @@
       </div>
 
       <div class="hero-visual">
-        <div class="logo-teks">eFishery</div>
-        <!-- GANTI GAMBAR: foto/ilustrasi tong pakan eFishery -->
-        <img class="ph gambar-produk" style="aspect-ratio: 4/5; background: transparent;"
-             src="ef.png"
-             alt="Gambar produk eFishery">
+        <img class="gambar-produk" src="ef.png" alt="Alat pakan otomatis eFishery">
       </div>
     </div>
 
@@ -286,7 +279,7 @@
           <b>9 tahun penjara</b> serta <b>denda Rp1 miliar</b> kepada pendiri sekaligus mantan CEO eFishery,
           Gibran Huzaifah, atas tindak pidana penggelapan dalam jabatan dan pencucian uang.
         </p>
-        <a href="#" class="btn-hijau">Data Lengkap</a>
+        <a href="https://docs.google.com/document/d/1sA52iswGO86s-n6m61QQLqWKbn6euxpwp1J4BPuhbjw/edit?usp=drivesdk" class="btn-hijau" target="_blank" rel="noopener">Data Lengkap</a>
       </div>
     </div>
   </section>
